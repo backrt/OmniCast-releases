@@ -1,0 +1,57 @@
+name: Publish OmniCast TV Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify release artifacts
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          dir="releases/${TAG}"
+          test -f "${dir}/config.json"
+          test -f "${dir}/SHA256SUMS.txt"
+          (cd "${dir}" && sha256sum -c SHA256SUMS.txt)
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          dir="releases/${TAG}"
+          if gh release view "${TAG}" >/dev/null 2>&1; then
+            gh release upload "${TAG}" "${dir}"/*.apk "${dir}/config.json" "${dir}/SHA256SUMS.txt" --clobber
+          else
+            gh release create "${TAG}" \
+              "${dir}"/*.apk "${dir}/config.json" "${dir}/SHA256SUMS.txt" \
+              --title "OmniCast TV ${TAG}" \
+              --notes "OmniCast TV ${TAG} official release"
+          fi
+
+      - name: Publish update-manifest branch
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          cp "releases/${TAG}/config.json" /tmp/manifest-config.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan update-manifest-tmp
+          git rm -rf . >/dev/null 2>&1 || true
+          cp /tmp/manifest-config.json config.json
+          git add config.json
+          git commit -m "chore(manifest): publish ${TAG} config.json"
+          git push --force origin HEAD:refs/heads/update-manifest

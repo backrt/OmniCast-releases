@@ -1,0 +1,18 @@
+{
+  "versionCode": 2,
+  "versionName": "0.1.1",
+  "packageName": "com.backrt.screencast.tv",
+  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.1/omnicast-tv-v0.1.1-code2.apk",
+  "sizeBytes": 16519421,
+  "sha256": "308a4e484f7de9211065a622f85d0b7d3c27f22cfb4c43f4f5259b88d93198b4",
+  "signingCertificateSha256": "3227871d850a71f91f21c58c4c79cebb1a8b2a461c45ecdf769005ef6787847a",
+  "minSdk": 24,
+  "updatePrompt": "standard",
+  "forceUpdate": false,
+  "minSupportedVersionCode": 0,
+  "releaseNotes": [
+    "新增 OmniCast TV 端多镜像备用自更新通道（含 SHA-256 与同签名校验）",
+    "全面升级 TV 首页、投屏设置、连接指南与等待舞台烟黑磨砂界面",
+    "优化 GenTV 桌面三入口直达舞台与一键返回体验"
+  ]
+}
