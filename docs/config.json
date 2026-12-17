@@ -1,19 +1,19 @@
 {
-  "versionCode": 4,
-  "versionName": "0.1.3",
+  "versionCode": 5,
+  "versionName": "0.1.4",
   "packageName": "com.backrt.screencast.tv",
-  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.3/omnicast-tv-v0.1.3-code4.apk",
+  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.4/omnicast-tv-v0.1.4-code5.apk",
   "sizeBytes": 20011311,
-  "sha256": "8cc16fc9ec6a99ddf8b8a30d69985ef99781d366e89dfc978e8ca4a92bd2de26",
+  "sha256": "4fcfcf605ac0e418cddc3065c4e9cb73a309bd6a6af20de2b695add46f070570",
   "signingCertificateSha256": "3227871d850a71f91f21c58c4c79cebb1a8b2a461c45ecdf769005ef6787847a",
   "minSdk": 24,
   "updatePrompt": true,
   "forceUpdate": false,
   "minSupportedVersionCode": 1,
   "releaseNotes": [
+    "修复从 GenTV 桌面进入镜像/AirPlay 后点击应用图标无画面的问题，实现无缝接管与关键帧重放。",
     "TV 端全新「晨雾瓷白」配套设计，覆盖首页、设置、连接指南、等待页与弹窗。",
     "全量支持简体中文与 English 双语国际化，双端应用名统一为 OmniCast。",
-    "优化首页扫码连接与下载安卓手机版双二维码尺寸与单行提示对齐。",
     "新增 DLNA 画面比例设置（原始比例 / 铺满裁切 / 全屏拉伸），即时生效。"
   ],
   "mobile": {
