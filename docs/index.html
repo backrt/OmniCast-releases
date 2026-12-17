@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110d14">
+  <meta name="description" content="下载 OmniCast Android 手机版，让手机和电视连接同一个 Wi-Fi 即可投屏。">
+  <link rel="icon" href="data:,">
+  <title>OmniCast Android 手机版下载</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: #fff5f8;
+      background: #110d14;
+      --muted: #c8b7c3;
+      --border: rgb(255 232 243 / 14%);
+      --rose: #fda4af;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 48% 0%, rgb(120 22 50 / 45%), transparent 42rem),
+        radial-gradient(ellipse at 100% 100%, #241829, transparent 42rem),
+        #110d14;
+    }
+
+    .shell {
+      width: min(100%, 34rem);
+      margin: 0 auto;
+      padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+        max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    }
+
+    .browser-tip {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.875rem;
+      padding: 0.875rem 1rem;
+      border: 1px solid rgb(255 139 165 / 35%);
+      border-radius: 1rem;
+      background: #381b2b;
+      color: #ffe3ec;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    .browser-tip svg { flex: none; color: var(--rose); }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 1.75rem;
+      background: linear-gradient(155deg, rgb(255 226 239 / 10%), rgb(255 226 239 / 3%));
+      box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 30%);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+    }
+
+    .download { padding: 2rem clamp(1rem, 6vw, 2.75rem) 1.625rem; text-align: center; }
+
+    .brand-icon {
+      display: inline-grid;
+      width: 5rem;
+      height: 5rem;
+      place-items: center;
+      border: 1px solid rgb(255 214 228 / 45%);
+      border-radius: 1.5rem;
+      background: linear-gradient(145deg, #F43F5E, #E11D48);
+      box-shadow: 0 0.625rem 2rem rgb(244 63 94 / 29%);
+    }
+
+    h1 { margin: 0.875rem 0 0.125rem; font-size: clamp(2.25rem, 10vw, 3.25rem); letter-spacing: -0.055em; line-height: 1.12; }
+    .platform { margin: 0; color: var(--muted); font-size: 1rem; }
+
+    .metadata {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 1.375rem 0 1.125rem;
+      padding: 0.625rem 0;
+      border-block: 1px solid var(--border);
+      font-size: 0.9375rem;
+    }
+
+    .metadata > div + div { border-inline-start: 1px solid var(--border); }
+    dt { color: var(--muted); font-size: 0.875rem; }
+    dd { margin: 0.2rem 0 0; font-weight: 650; overflow-wrap: anywhere; }
+
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 3rem;
+      padding: 0.625rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.875rem;
+      color: inherit;
+      font-size: 1rem;
+      font-weight: 650;
+      line-height: 1.4;
+      text-decoration: none;
+    }
+
+    .primary {
+      min-height: 3.25rem;
+      color: #19070f;
+      background: linear-gradient(rgb(255 255 255 / 10%), rgb(255 255 255 / 10%)), linear-gradient(120deg, #F43F5E, #E11D48);
+    }
+    .secondary { margin-top: 0.625rem; background: rgb(255 240 249 / 5%); }
+    .button[href]:hover { filter: brightness(1.12); }
+    .button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+    .guide { padding: 1.25rem clamp(1rem, 6vw, 2.75rem) 1.5rem; border-top: 1px solid var(--border); background: rgb(10 6 12 / 18%); }
+    h2 { margin: 0 0 0.875rem; font-size: 1.0625rem; }
+    .guide ol { display: grid; gap: 0.75rem; margin: 0; padding-inline-start: 1.5rem; }
+    .guide li { padding-inline-start: 0.25rem; color: var(--muted); line-height: 1.55; }
+    .guide li::marker { color: var(--rose); font-weight: 700; }
+    .guide strong { color: #fff5f8; font-weight: 650; }
+
+    @media (min-width: 40rem) and (min-height: 44rem) {
+      .shell { padding-top: 3rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <aside class="browser-tip" id="browser-tip" aria-label="微信与 QQ 浏览器提示" hidden>
+      <span>点击右上角<strong>「···」</strong> → 选择<strong>「在浏览器打开」</strong>即可下载安装</span>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 18 18 6M8 6h10v10"/>
+      </svg>
+    </aside>
+
+    <article class="card" aria-labelledby="product">
+      <section class="download" aria-label="手机版下载">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 21v-9a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3h-5m-14 0h-2m17 0v5m-4 0h10"/>
+            <rect x="7" y="25" width="14" height="17" rx="3"/>
+            <path d="M12.5 37.5h3m10-17a13 13 0 0 0-9-5m9 10a8 8 0 0 0-4-4"/>
+          </svg>
+        </div>
+        <h1 id="product">OmniCast</h1>
+        <p class="platform">Android 手机版</p>
+
+        <dl class="metadata">
+          <div><dt>版本</dt><dd id="version">v0.1.2</dd></div>
+          <div><dt>文件大小</dt><dd id="size">9.1 MB</dd></div>
+        </dl>
+
+        <a class="button primary" id="mirror-link" href="https://gh-proxy.com/https://github.com/backrt/OmniCast-releases/releases/download/v0.1.2/omnicast-mobile.apk">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-4-4 4 4 4-4M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/>
+          </svg>
+          高速下载 Android 手机版
+        </a>
+        <a class="button secondary" id="official-link" href="https://github.com/backrt/OmniCast-releases/releases/download/v0.1.2/omnicast-mobile.apk">GitHub 官方直链</a>
+      </section>
+
+      <section class="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">三步开始投屏</h2>
+        <ol>
+          <li>下载并<strong>安装 OmniCast 手机版</strong>。</li>
+          <li>让手机和电视连接<strong>同一个 Wi-Fi</strong>。</li>
+          <li>打开电视端 OmniCast，在手机上<strong>选择电视并开始投屏</strong>。</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+
+  <script type="application/json" id="mobile-fallback">
+    {
+      "versionCode": 3,
+      "versionName": "0.1.2",
+      "apkUrl": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.2/omnicast-mobile.apk",
+      "mirrorUrl": "https://gh-proxy.com/https://github.com/backrt/OmniCast-releases/releases/download/v0.1.2/omnicast-mobile.apk",
+      "sizeBytes": 9119371,
+      "sha256": "114503c1f2fd8b59eb37874c5f384e33fcf69cdfa6fc8de9493fc25c90529ed0",
+      "publishedAt": "2026-12-17T07:25:00Z"
+    }
+  </script>
+  <script>
+    (() => {
+      const byId = (id) => document.getElementById(id);
+      const fallback = JSON.parse(byId('mobile-fallback').textContent);
+      const apkPattern = /^https:\/\/github\.com\/backrt\/OmniCast-releases\/releases\/download\/v[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\.apk$/;
+      const proxy = 'https://gh-proxy.com/';
+
+      byId('browser-tip').hidden = !/MicroMessenger|QQ\//i.test(navigator.userAgent);
+
+      function render(mobile) {
+        byId('version').textContent = `v${mobile.versionName}`;
+
+        const size = mobile.sizeBytes;
+        byId('size').textContent = size < 1000 ? `${size} B`
+          : size < 1e6 ? `${(size / 1000).toFixed(1)} KB` : `${(size / 1e6).toFixed(1)} MB`;
+
+        const mirror = proxy + mobile.apkUrl;
+        byId('mirror-link').href = mobile.mirrorUrl === mirror ? mobile.mirrorUrl : mirror;
+        byId('official-link').href = mobile.apkUrl;
+      }
+
+      render(fallback);
+      fetch('./config.json', { cache: 'no-cache' })
+        .then((response) => response.ok ? response.json() : null)
+        .then((config) => {
+          const mobile = config?.mobile;
+          if (typeof mobile?.versionName !== 'string' || !mobile.versionName ||
+              typeof mobile.apkUrl !== 'string' || !apkPattern.test(mobile.apkUrl) ||
+              typeof mobile.publishedAt !== 'string' || !Number.isFinite(Date.parse(mobile.publishedAt)) ||
+              !Number.isSafeInteger(mobile.versionCode) || mobile.versionCode < fallback.versionCode ||
+              !Number.isSafeInteger(mobile.sizeBytes) || mobile.sizeBytes <= 0) return;
+          render(mobile);
+        })
+        .catch(() => { /* The embedded manifest is already displayed. */ });
+    })();
+  </script>
+</body>
+</html>

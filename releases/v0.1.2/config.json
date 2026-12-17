@@ -1,0 +1,28 @@
+{
+  "versionCode": 3,
+  "versionName": "0.1.2",
+  "packageName": "com.backrt.screencast.tv",
+  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.2/omnicast-tv-v0.1.2-code3.apk",
+  "sizeBytes": 19938986,
+  "sha256": "94811c4b915e16ffac431f41a350c6d1c66f7c6fc16a746d5ef90c46c77ff794",
+  "signingCertificateSha256": "3227871d850a71f91f21c58c4c79cebb1a8b2a461c45ecdf769005ef6787847a",
+  "minSdk": 24,
+  "updatePrompt": true,
+  "forceUpdate": false,
+  "minSupportedVersionCode": 1,
+  "releaseNotes": [
+    "全面适配 Android 7–15，支持 16KB 页对齐与后台续接。",
+    "新增 TV 首页扫码下载手机版的入口和弹窗。",
+    "更新绯红品牌图标和 16:9 TV 横幅。",
+    "官方 GenTV 桌面升级为 6 入口磨砂面板。"
+  ],
+  "mobile": {
+    "versionCode": 3,
+    "versionName": "0.1.2",
+    "apkUrl": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.2/omnicast-mobile.apk",
+    "mirrorUrl": "https://gh-proxy.com/https://github.com/backrt/OmniCast-releases/releases/download/v0.1.2/omnicast-mobile.apk",
+    "sizeBytes": 9119371,
+    "sha256": "114503c1f2fd8b59eb37874c5f384e33fcf69cdfa6fc8de9493fc25c90529ed0",
+    "publishedAt": "2026-12-17T07:25:00Z"
+  }
+}

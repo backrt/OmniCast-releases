@@ -1,4 +1,4 @@
-name: Publish OmniCast TV Release
+name: Publish OmniCast Release
 
 on:
   push:
@@ -23,7 +23,59 @@ jobs:
           dir="releases/${TAG}"
           test -f "${dir}/config.json"
           test -f "${dir}/SHA256SUMS.txt"
-          (cd "${dir}" && sha256sum -c SHA256SUMS.txt)
+          (cd "${dir}" && sha256sum --strict -c SHA256SUMS.txt)
+          cmp update-manifest/config.json docs/config.json
+
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from datetime import datetime
+          from pathlib import Path
+
+          tag = os.environ['TAG']
+          release_dir = Path('releases') / tag
+          release = json.loads((release_dir / 'config.json').read_text(encoding='utf-8'))
+          manifest = json.loads(Path('update-manifest/config.json').read_text(encoding='utf-8'))
+          mobile = manifest.pop('mobile')
+          if release.pop('mobile', mobile) != mobile or release != manifest:
+              raise SystemExit('Release and update manifest metadata differ')
+
+          html = Path('docs/index.html').read_text(encoding='utf-8')
+          fallback = re.search(r'<script type="application/json" id="mobile-fallback">(.*?)</script>', html, re.S)
+          if not fallback or json.loads(fallback[1]) != mobile:
+              raise SystemExit('The embedded mobile fallback must match the manifest')
+
+          base = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/"
+          asset = re.fullmatch(re.escape(base) + r'(v[A-Za-z0-9._-]+)/([A-Za-z0-9._-]+\.apk)', mobile['apkUrl'])
+          if not asset or mobile['mirrorUrl'] != 'https://gh-proxy.com/' + mobile['apkUrl']:
+              raise SystemExit('Invalid mobile APK URL or mirror URL')
+          if mobile['apkUrl'] == release['url']:
+              raise SystemExit('TV and mobile must have distinct APK URLs')
+
+          expected_apks = {release['url'].rsplit('/', 1)[-1]}
+          if mobile['publishedAt'] is None:
+              if any(mobile[field] is not None for field in ('versionCode', 'sizeBytes', 'sha256')):
+                  raise SystemExit('Pending mobile metadata must use null for versionCode, sizeBytes and sha256')
+          else:
+              datetime.fromisoformat(mobile['publishedAt'])
+              if (not mobile['versionName'] or type(mobile['versionCode']) is not int or mobile['versionCode'] < 1
+                      or type(mobile['sizeBytes']) is not int or mobile['sizeBytes'] < 1
+                      or not re.fullmatch(r'[a-f0-9]{64}', mobile['sha256'])):
+                  raise SystemExit('Invalid published mobile metadata')
+              mobile_tag, mobile_name = asset.groups()
+              if mobile_tag == tag:
+                  expected_apks.add(mobile_name)
+                  apk = release_dir / mobile_name
+                  with apk.open('rb') as file:
+                      actual_sha256 = hashlib.file_digest(file, 'sha256').hexdigest()
+                  if apk.stat().st_size != mobile['sizeBytes'] or actual_sha256 != mobile['sha256']:
+                      raise SystemExit('Mobile APK size or SHA-256 does not match the manifest')
+
+          if {path.name for path in release_dir.glob('*.apk')} != expected_apks:
+              raise SystemExit(f"Expected APKs in {release_dir}: {', '.join(sorted(expected_apks))}")
+          PY
 
       - name: Create or update GitHub Release
         env:
@@ -32,13 +84,18 @@ jobs:
         run: |
           set -e
           dir="releases/${TAG}"
+          apks=("${dir}"/*.apk)
+          assets=("${apks[@]}" update-manifest/config.json "${dir}/SHA256SUMS.txt")
+          product="OmniCast TV"
+          if [ "${#apks[@]}" -gt 1 ]; then
+            product="OmniCast TV + Android"
+          fi
           if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" "${dir}"/*.apk "${dir}/config.json" "${dir}/SHA256SUMS.txt" --clobber
+            gh release upload "${TAG}" "${assets[@]}" --clobber
           else
-            gh release create "${TAG}" \
-              "${dir}"/*.apk "${dir}/config.json" "${dir}/SHA256SUMS.txt" \
-              --title "OmniCast TV ${TAG}" \
-              --notes "OmniCast TV ${TAG} official release"
+            gh release create "${TAG}" "${assets[@]}" \
+              --title "${product} ${TAG}" \
+              --notes "${product} ${TAG} official release"
           fi
 
       - name: Publish update-manifest branch
@@ -46,12 +103,13 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           set -e
-          cp "releases/${TAG}/config.json" /tmp/manifest-config.json
+          manifest="$(mktemp)"
+          cp update-manifest/config.json "${manifest}"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan update-manifest-tmp
-          git rm -rf . >/dev/null 2>&1 || true
-          cp /tmp/manifest-config.json config.json
+          git rm -rf --ignore-unmatch . >/dev/null
+          cp "${manifest}" config.json
           git add config.json
           git commit -m "chore(manifest): publish ${TAG} config.json"
           git push --force origin HEAD:refs/heads/update-manifest
