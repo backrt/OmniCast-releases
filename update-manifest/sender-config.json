@@ -1,0 +1,19 @@
+{
+  "versionCode": 2,
+  "versionName": "0.1.1",
+  "packageName": "com.backrt.screencast.sender",
+  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.1/omnicast-sender-v0.1.1-code2.apk",
+  "sizeBytes": 9226829,
+  "sha256": "74de7ab35fa3bcd16f21710bb38780cb29b3ee883047a4707e9916fdb4b4f57f",
+  "signingCertificateSha256": "3227871d850a71f91f21c58c4c79cebb1a8b2a461c45ecdf769005ef6787847a",
+  "minSdk": 24,
+  "updatePrompt": "standard",
+  "force": false,
+  "forceUpdate": false,
+  "minSupportedVersionCode": 0,
+  "releaseNotes": [
+    "全新晨雾瓷白视觉与原生高分屏比例适配",
+    "DLNA 升级为 1+N 列表与瓷白底部推播控播弹窗",
+    "新增设置-关于自更新能力与前台通知中文化"
+  ]
+}

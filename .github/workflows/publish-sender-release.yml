@@ -1,0 +1,45 @@
+name: Publish OmniCast Sender Release
+
+on:
+  push:
+    tags:
+      - 'sender-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-sender:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify sender release artifacts
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          dir="releases/${TAG}"
+          test -f "${dir}/sender-config.json"
+          test -f "${dir}/sender-SHA256SUMS.txt"
+          (cd "${dir}" && sha256sum --strict -c sender-SHA256SUMS.txt)
+          cmp update-manifest/sender-config.json "${dir}/sender-config.json"
+
+      - name: Upload sender APK to matching v<versionName> GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -e
+          dir="releases/${TAG}"
+          release_tag="${TAG#sender-}"
+          apks=("${dir}"/*.apk)
+          assets=("${apks[@]}" "${dir}/sender-config.json" "${dir}/sender-SHA256SUMS.txt")
+          if gh release view "${release_tag}" >/dev/null 2>&1; then
+            gh release upload "${release_tag}" "${assets[@]}" --clobber
+          else
+            gh release create "${release_tag}" "${assets[@]}" \
+              --title "OmniCast Android ${release_tag}" \
+              --notes "OmniCast Android Sender ${release_tag} official release"
+          fi
