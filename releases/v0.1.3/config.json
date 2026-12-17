@@ -1,0 +1,28 @@
+{
+  "versionCode": 4,
+  "versionName": "0.1.3",
+  "packageName": "com.backrt.screencast.tv",
+  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.3/omnicast-tv-v0.1.3-code4.apk",
+  "sizeBytes": 20011311,
+  "sha256": "8cc16fc9ec6a99ddf8b8a30d69985ef99781d366e89dfc978e8ca4a92bd2de26",
+  "signingCertificateSha256": "3227871d850a71f91f21c58c4c79cebb1a8b2a461c45ecdf769005ef6787847a",
+  "minSdk": 24,
+  "updatePrompt": true,
+  "forceUpdate": false,
+  "minSupportedVersionCode": 1,
+  "releaseNotes": [
+    "TV 端全新「晨雾瓷白」配套设计，覆盖首页、设置、连接指南、等待页与弹窗。",
+    "全量支持简体中文与 English 双语国际化，双端应用名统一为 OmniCast。",
+    "优化首页扫码连接与下载安卓手机版双二维码尺寸与单行提示对齐。",
+    "新增 DLNA 画面比例设置（原始比例 / 铺满裁切 / 全屏拉伸），即时生效。"
+  ],
+  "mobile": {
+    "versionCode": 4,
+    "versionName": "0.1.3",
+    "apkUrl": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.3/omnicast-mobile.apk",
+    "mirrorUrl": "https://gh-proxy.com/https://github.com/backrt/OmniCast-releases/releases/download/v0.1.3/omnicast-mobile.apk",
+    "sizeBytes": 9231973,
+    "sha256": "5ea3f1b1a69e5ce546b73d1eaf78c91a5e28ee9b1cd6350c5fa85e3ec8f15d8a",
+    "publishedAt": "2026-12-17T09:28:10Z"
+  }
+}
