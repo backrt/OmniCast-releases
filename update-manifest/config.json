@@ -1,20 +1,18 @@
 {
-  "versionCode": 5,
-  "versionName": "0.1.4",
+  "versionCode": 6,
+  "versionName": "0.1.5",
   "packageName": "com.backrt.screencast.tv",
-  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.4/omnicast-tv-v0.1.4-code5.apk",
-  "sizeBytes": 20011311,
-  "sha256": "4fcfcf605ac0e418cddc3065c4e9cb73a309bd6a6af20de2b695add46f070570",
+  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.5/omnicast-tv-v0.1.5-code6.apk",
+  "sizeBytes": 20011335,
+  "sha256": "ed9f02f25e3aae5fcb6f58de2f43a8809dbd187c62e17cbfb9906e4f407c20cb",
   "signingCertificateSha256": "3227871d850a71f91f21c58c4c79cebb1a8b2a461c45ecdf769005ef6787847a",
   "minSdk": 24,
   "updatePrompt": true,
   "forceUpdate": false,
   "minSupportedVersionCode": 1,
   "releaseNotes": [
-    "修复从 GenTV 桌面进入镜像/AirPlay 后点击应用图标无画面的问题，实现无缝接管与关键帧重放。",
-    "TV 端全新「晨雾瓷白」配套设计，覆盖首页、设置、连接指南、等待页与弹窗。",
-    "全量支持简体中文与 English 双语国际化，双端应用名统一为 OmniCast。",
-    "新增 DLNA 画面比例设置（原始比例 / 铺满裁切 / 全屏拉伸），即时生效。"
+    "支持换包名或重签名的 GenTV 桌面宿主使用通用首页卡片和实时投屏预览，通过 CATEGORY_HOME 校验。",
+    "Supports universal home cards and live casting previews on GenTV launchers with changed package names or signatures, using CATEGORY_HOME validation."
   ],
   "mobile": {
     "versionCode": 5,

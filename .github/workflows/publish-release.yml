@@ -65,9 +65,9 @@ jobs:
                       or not re.fullmatch(r'[a-f0-9]{64}', mobile['sha256'])):
                   raise SystemExit('Invalid published mobile metadata')
               mobile_tag, mobile_name = asset.groups()
-              if mobile_tag == tag:
+              apk = release_dir / mobile_name
+              if mobile_tag == tag or apk.is_file():
                   expected_apks.add(mobile_name)
-                  apk = release_dir / mobile_name
                   with apk.open('rb') as file:
                       actual_sha256 = hashlib.file_digest(file, 'sha256').hexdigest()
                   if apk.stat().st_size != mobile['sizeBytes'] or actual_sha256 != mobile['sha256']:
