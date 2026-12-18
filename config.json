@@ -1,0 +1,26 @@
+{
+  "versionCode": 7,
+  "versionName": "0.1.6",
+  "packageName": "com.backrt.screencast.tv",
+  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.6/omnicast-tv-v0.1.6-code7.apk",
+  "sizeBytes": 20011419,
+  "sha256": "2752953efbf8c6c19792c6feb68368ad3ed037a1970a3f9c1e79ca1345b603b1",
+  "signingCertificateSha256": "3227871d850a71f91f21c58c4c79cebb1a8b2a461c45ecdf769005ef6787847a",
+  "minSdk": 24,
+  "updatePrompt": true,
+  "forceUpdate": false,
+  "minSupportedVersionCode": 1,
+  "releaseNotes": [
+    "适配当贝等国产 TV ROM 的桌面宿主校验，支持 HOME、COMMON_HOME、HOME.CC，并保留原版兜底。",
+    "Supports launcher validation on Dangbei and other Chinese TV ROMs through HOME, COMMON_HOME, and HOME.CC, with the original fallback."
+  ],
+  "mobile": {
+    "versionCode": 5,
+    "versionName": "0.1.4",
+    "apkUrl": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.4/omnicast-mobile.apk",
+    "mirrorUrl": "https://gh-proxy.com/https://github.com/backrt/OmniCast-releases/releases/download/v0.1.4/omnicast-mobile.apk",
+    "sizeBytes": 9232017,
+    "sha256": "a414f4225376cd6b8a74fcd34e09181249cb3fdc93f8a579f70c7a73ba826f61",
+    "publishedAt": "2026-12-17T09:39:53Z"
+  }
+}
