@@ -1,18 +1,18 @@
 {
-  "versionCode": 6,
-  "versionName": "0.1.5",
+  "versionCode": 7,
+  "versionName": "0.1.6",
   "packageName": "com.backrt.screencast.tv",
-  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.5/omnicast-tv-v0.1.5-code6.apk",
-  "sizeBytes": 20011335,
-  "sha256": "ed9f02f25e3aae5fcb6f58de2f43a8809dbd187c62e17cbfb9906e4f407c20cb",
+  "url": "https://github.com/backrt/OmniCast-releases/releases/download/v0.1.6/omnicast-tv-v0.1.6-code7.apk",
+  "sizeBytes": 20011419,
+  "sha256": "2752953efbf8c6c19792c6feb68368ad3ed037a1970a3f9c1e79ca1345b603b1",
   "signingCertificateSha256": "3227871d850a71f91f21c58c4c79cebb1a8b2a461c45ecdf769005ef6787847a",
   "minSdk": 24,
   "updatePrompt": true,
   "forceUpdate": false,
   "minSupportedVersionCode": 1,
   "releaseNotes": [
-    "支持换包名或重签名的 GenTV 桌面宿主使用通用首页卡片和实时投屏预览，通过 CATEGORY_HOME 校验。",
-    "Supports universal home cards and live casting previews on GenTV launchers with changed package names or signatures, using CATEGORY_HOME validation."
+    "适配当贝等国产 TV ROM 的桌面宿主校验，支持 HOME、COMMON_HOME、HOME.CC，并保留原版兜底。",
+    "Supports launcher validation on Dangbei and other Chinese TV ROMs through HOME, COMMON_HOME, and HOME.CC, with the original fallback."
   ],
   "mobile": {
     "versionCode": 5,
